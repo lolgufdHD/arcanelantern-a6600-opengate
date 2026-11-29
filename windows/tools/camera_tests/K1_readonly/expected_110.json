@@ -1,0 +1,34 @@
+{
+ "build": "ILCE-6600 1.10 (model 0x81030014)",
+ "note": "Generated from Update_ILCE6600V110.exe (sha256 67a1d92b...). DmmConfig.bin is not shipped in the 1.10 update; hash must be read from a camera.",
+ "files": {
+  "/usr/share/pmbp/DeviceInfo.xml": {
+   "bytes": 517,
+   "sha256": "e44713178fad970870ead845c93abdfcf150c418de11b306da91f2d09d67c1b7",
+   "from_update": "0700_part_image/dev/nflasha15/share/pmbp/DeviceInfo.xml"
+  },
+  "/usr/lib/libJiritsu.so": {
+   "bytes": 166616,
+   "sha256": "5fed874e1b3092e85a9afb88a1858b0ce99d51109fb4338df82e66656d5ef57c",
+   "from_update": "0700_part_image/dev/nflasha15/lib/libJiritsu.so"
+  },
+  "/usr/lib/libsencore.so": {
+   "bytes": 349760,
+   "sha256": "bebdf7ba6fc14b27f363bf1cc3d64877c22cf8c7781ea2dd4a160b533453594d",
+   "from_update": "0700_part_image/dev/nflasha15/lib/libsencore.so"
+  },
+  "/usr/codec/vcd_firmware.bin": {
+   "bytes": 5445340,
+   "sha256": "18b06ba859d7849c702b3d77c9e86c9141f29b70c0989aa036758dc8f1c09cb2",
+   "from_update": "0700_part_image/dev/nflasha15/codec/vcd_firmware.bin"
+  },
+  "/system/av-cam.bin": {
+   "bytes": 16825940,
+   "sha256": "c17bdd14bb3f51ab14b6ffcd385b81786c4201ab5a0d2bea8a2c7be5c6aed8b5",
+   "from_update": "0700_part_image/dev/nflasha3/av-cam.bin"
+  },
+  "/setting/DmmConfig.bin": null,
+  "/proc/cpuinfo": null,
+  "/proc/iomem": null
+ }
+}

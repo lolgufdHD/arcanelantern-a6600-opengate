@@ -1,0 +1,19 @@
+{
+ "kit": "m6kit1_v1",
+ "camera": "ILCE-6600, firmware 1.10",
+ "written": "2026-11-29, before any contact with an A6600. Ported from the A7 III m3kit1_v2 predictions.",
+ "basis": "A7 III a7m3_map (M3-F006, F027, F030) + the unpacked ILCE-6600 1.10 update (Update_ILCE6600V110.exe). The A6600 shares the A7 III's processor family (CXD90045, fwtool devices.yml, model 0x81030014).",
+ "caveat": "This port has NOT been run on an A6600. P1, P2, P8, P9, P10 rest on the assumption that the A6600's service protocol equals the A7 III's; that must be verified against the A6600 1.10 libJiritsu.so / libsencore.so before any --go run. P4, P5 are read from the 1.10 update itself and are firm.",
+ "predictions": [
+  {"id": "P1", "claim": "The camera in Mass Storage mode answers PMCA-RE's start request and comes back as a service device with USB id 054C:0336 or 054C:02A9.", "source": "A7 III M3-F006; same Senser gadget assumed", "confidence": "medium (assumed from the A7 III)"},
+  {"id": "P2", "claim": "Authentication with PMCA-RE's public keys passes on the service device (three rounds 4, closing 6).", "source": "A7 III libsencore holds the A7 IV key blocks; A6600 libsencore not yet checked", "confidence": "medium (assumed from the A7 III)"},
+  {"id": "P3", "claim": "READ_HASP answers.", "source": "A7 IV / A7 III CT1", "confidence": "medium"},
+  {"id": "P4", "claim": "/usr/share/pmbp/DeviceInfo.xml is 517 bytes, SHA-256 e44713178fad970870ead845c93abdfcf150c418de11b306da91f2d09d67c1b7 (byte-identical to the A7 III 4.04 file).", "source": "ILCE-6600 1.10 update", "confidence": "firm (from the update)"},
+  {"id": "P5", "claim": "/usr/lib/libJiritsu.so (166616 B), /usr/lib/libsencore.so (349760 B), /usr/codec/vcd_firmware.bin (5445340 B, byte-identical to the A7 III 4.04 codec) and /system/av-cam.bin (16825940 B) equal the 1.10 update's files (SHA-256 in expected_110.json).", "source": "ILCE-6600 1.10 update; /usr=nflasha15, /system=nflasha3 assumed from the A7 III mount.conf", "confidence": "firm for the hashes; the mount points are assumed"},
+  {"id": "P6", "claim": "/setting/DmmConfig.bin is NOT in the 1.10 update, so its on-camera hash is unknown. It is read as optional.", "source": "the 1.10 update ships no DmmConfig.bin", "confidence": "firm that it is absent from the update"},
+  {"id": "P7", "claim": "/proc/cpuinfo and /proc/iomem come back empty.", "source": "A7 III P7", "confidence": "medium"},
+  {"id": "P8", "claim": "Jiritsu MOUNT (0x4002, payload 00 00) creates /tmp/jiritsu and mounts the work partition /dev/nflasha6 there.", "source": "A7 III M3-F030; the A6600 command code and partition not yet checked", "confidence": "low-medium (assumed from the A7 III)"},
+  {"id": "P9", "claim": "With the work area mounted, GET_FILE2 of a listed path returns status 0 and the file.", "source": "A7 III M3-F030", "confidence": "low-medium (assumed)"},
+  {"id": "P10", "claim": "The unmount form (00 01) removes /tmp/jiritsu; the stop request returns the camera to normal.", "source": "A7 III M3-F030", "confidence": "low-medium (assumed)"}
+ ]
+}

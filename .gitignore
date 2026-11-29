@@ -1,0 +1,21 @@
+# Never commit Sony firmware bytes or camera-read data
+*.bin
+av-cam*
+firmware/
+**/unpacked/
+**/camera_private/
+Update_ILCE*.exe
+Update_ILCE*.dat
+FirmwareData_*
+
+# Python / env
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exceptions: small config/data that are NOT firmware bytes (allow-list)
+!windows/tools/third_party/sony-pmca-re/PINNED.json
