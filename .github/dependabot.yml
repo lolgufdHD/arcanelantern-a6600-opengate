@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /windows
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      python-minor:
+        update-types: [minor, patch]
